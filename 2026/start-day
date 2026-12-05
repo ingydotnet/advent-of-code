@@ -14,6 +14,11 @@ if [[ ! -e $dir/Makefile && ! -L $dir/Makefile ]]; then
 fi
 
 for part in 1 2; do
+  answer=$dir/part$part.txt
+  if [[ ! -e $answer && ! -L $answer ]]; then
+    touch -- "$answer"
+  fi
+
   solver=$dir/part$part.ys
   if [[ ! -e $solver && ! -L $solver ]]; then
     (set -C; cat > "$solver") <<'YS'

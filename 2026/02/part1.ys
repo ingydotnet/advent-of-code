@@ -1,0 +1,15 @@
+!ys-0
+
+waypoints =: cycle("roygbv")
+
+defn main(file):
+  program =: file:read:trim
+  say: solve(program)
+
+defn solve(program):
+  loop total 0, [_ *ws] waypoints, [op *program] program:
+    if op.!:
+      then: total
+      else:
+        num =: ws.take-while(\(_ != op)):count
+        recur: (total + num + 1), ws.drop(num), program

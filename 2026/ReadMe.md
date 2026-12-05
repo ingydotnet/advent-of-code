@@ -7,7 +7,7 @@ Makes installs the `ys` interpreter on the first run.
 
 Run `make 02` from this directory or from an existing day directory.
 Targets `02` through `24` create the day directory, link the shared Makefile,
-and add starter YAMLScript files for both parts.
+and add starter YAMLScript files and empty answer files for both parts.
 Setup downloads the puzzle README when available and copies a Part 1 example
 when the page has a single code block.
 If the example file is empty, copy the example input from the README.
@@ -31,6 +31,7 @@ The example targets use `example.txt` by default.
 Use `example1.txt` or `example2.txt` for a part-specific example.
 Running `make` in a day directory runs `part1-example`.
 To check the example output against `part1.txt` and `part2.txt`, run `make test`.
+Tests skip empty answer files.
 From the year directory, run `make test day=01`.
 
 ## Personal input

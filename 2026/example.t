@@ -3,8 +3,8 @@ use warnings;
 
 use Test::More;
 
-my @parts = grep { -f "part$_.txt" } (1, 2);
-plan skip_all => 'No part1.txt or part2.txt answer files' unless @parts;
+my @parts = grep { -f "part$_.txt" && -s _ } (1, 2);
+plan skip_all => 'No example answers in part1.txt or part2.txt' unless @parts;
 plan tests => scalar @parts;
 
 for my $part (@parts) {

@@ -1,0 +1,25 @@
+!ys-0
+
+colors =: "roygbv"
+waypoints =: colors:cycle
+
+defn main(file):
+  codes =:
+    zipmap(colors, repeat(0)) +
+    file:read:trim:frequencies
+  say: solve(codes)
+
+defn solve(codes):
+  loop total 0, ws waypoints, codes codes:
+    best =: ws.drop(2).take(6)
+    num key cnt =:
+      first:
+        ? for n (6 .. 1)
+              :let [i n.--,
+                    k best.$i,
+                    x codes.$k]
+              :when (x > 0)
+        : +[n k x]
+    if num:
+      recur: (total + num), ws.drop(num), codes.put(key cnt.--)
+      else: total
