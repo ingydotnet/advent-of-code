@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+year=$1
+day=$2
+file=input.txt
+
+if [[ ! -s $file ]]; then
+  temp=$(mktemp "$file.XXXXXX")
+  trap 'rm -- "$temp"' EXIT
+  bash "$(dirname -- "$0")/aoc-fetch" "$year" "$day" /input > "$temp"
+  if [[ ! -s $temp ]]; then
+    printf 'Empty puzzle input for %s day %s\n' "$year" "$day" >&2
+    exit 1
+  fi
+  mv -- "$temp" "$file"
+  trap - EXIT
+fi
+
+printf '%s\n' "$file"

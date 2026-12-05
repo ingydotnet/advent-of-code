@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+year_dir=$(dirname -- "$0")
+html=$(bash "$year_dir/aoc-fetch" "$2" "$3" '')
+printf '%s\n' "$html" |
+  "$1" --from=html+raw_html --to=gfm-raw_html --columns=80 \
+    --lua-filter="$year_dir/puzzle-readme.lua"

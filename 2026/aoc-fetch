@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+url=https://adventofcode.com/$1/day/$2$3
+shift 3
+
+credentials=$(dirname -- "$0")/credentials
+if [[ ! -r $credentials ]]; then
+  printf 'Missing credentials file: %s\n' "$credentials" >&2
+  exit 1
+fi
+
+# shellcheck source=/dev/null
+source "$credentials"
+: "${AOC_USER:?Set AOC_USER in credentials}"
+: "${AOC_SESSION:?Set AOC_SESSION in credentials}"
+
+printf 'cookie = "session=%s"\n' "$AOC_SESSION" |
+  curl -q --fail --silent --show-error --config - \
+    --user-agent "github.com/$AOC_USER via curl" \
+    "$@" "$url"

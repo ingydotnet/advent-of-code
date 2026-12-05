@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+pandoc=$1
+year=$2
+day=$3
+year_dir=$(dirname -- "$0")
+dir=$year_dir/$day
+
+mkdir -p -- "$dir"
+if [[ ! -e $dir/Makefile && ! -L $dir/Makefile ]]; then
+  ln -s ../Makefile "$dir/Makefile"
+fi
+
+for part in 1 2; do
+  solver=$dir/part$part.ys
+  if [[ ! -e $solver && ! -L $solver ]]; then
+    (set -C; cat > "$solver") <<'YS'
+!ys-0
+
+defn main(file):
+  # Replace the row count with the puzzle solution.
+  count * say: file:read:lines
+YS
+  fi
+done
+
+if [[ ! -e $dir/ReadMe.md || ! -e $dir/example.txt ]]; then
+  tmp=$(mktemp -d "$dir/.setup.XXXXXX")
+  trap 'rm -r -- "$tmp"' EXIT
+  if AOC_EXAMPLE_OUT=$tmp/example.txt \
+    bash "$year_dir/read-puzzle" "$pandoc" "$year" "${day#0}" > "$tmp/ReadMe.md"
+  then
+    if [[ ! -e $dir/ReadMe.md && ! -L $dir/ReadMe.md ]]; then
+      ln "$tmp/ReadMe.md" "$dir/ReadMe.md"
+    fi
+    if [[ ! -e $dir/example.txt && ! -L $dir/example.txt ]]; then
+      touch "$tmp/example.txt"
+      ln "$tmp/example.txt" "$dir/example.txt"
+    fi
+  else
+    printf 'Puzzle text unavailable. Run make %s again to retry.\n' "$day" >&2
+  fi
+fi
+
+if [[ -e $dir/ReadMe.md && ! -s $dir/example.txt ]]; then
+  printf 'Add the puzzle example to %s/%s/example.txt.\n' "$year" "$day"
+fi
+printf 'Day %s starter files are in %s/%s.\n' "$day" "$year" "$day"

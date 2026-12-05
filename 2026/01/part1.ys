@@ -1,0 +1,7 @@
+!ys-0
+
+defn main(file):
+  ids =: file:read:lines.map(I)
+  ranked =: ids:frequencies.sort-by(val):reverse
+  top =: ranked.take(3).map(key)
+  say: mul(top*)
